@@ -135,11 +135,7 @@ public class FileUploadWizard {
     uploadDialog.hide();
     if (!uploadFilename.isEmpty()) {
       final String filename = makeValidFilename(uploadFilename);
-      if (!TextValidators.isValidCharFilename(filename)) {
-        new FileUploadErrorDialog(MESSAGES.malformedFilenameTitle(), MESSAGES.malformedFilename(),
-            FileUploadErrorCode.NO_FILE_SELECTED, folderNode, acceptableTypes, fileUploadedCallback);
-        return;
-      } else if (!TextValidators.isValidLengthFilename(filename)) {
+      if (!TextValidators.isValidLengthFilename(filename)) {
         new FileUploadErrorDialog(MESSAGES.filenameBadSizeTitle(), MESSAGES.filenameBadSize(),
             FileUploadErrorCode.FILENAME_BAD_SIZE, folderNode, acceptableTypes, fileUploadedCallback);
         return;
@@ -218,8 +214,8 @@ public class FileUploadWizard {
     // We need to support both Unix ('/') and Windows ('\\') separators.
     String filename = uploadFilename.substring(
         Math.max(uploadFilename.lastIndexOf('/'), uploadFilename.lastIndexOf('\\')) + 1);
-    // We need to strip out whitespace from the filename.
-    filename = filename.replaceAll("\\s", "");
+    // We need to strip out leading and trailing whitespace from the filename.
+    filename = filename.trim();
     return filename;
   }
 
